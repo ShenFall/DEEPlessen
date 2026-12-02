@@ -1,6 +1,7 @@
 # 35 交接文档（换账号后用这一页）
 
 > 2026-11-27。仓库与工作区不变，只是换了账号继续。**新会话先读这一页，读完就能接手。**
+> **2026-12-02 更新：门户访问地址已改为 `https://deeptime.shenfall.cn/`，备案已下号，旧 IP 只留 301；细节见 [37 号](37-domain-migration.md)。**
 > 更细的专题在 33（域名上线）、34（服务器运维）。
 
 ## 0. 一句话现状
@@ -54,7 +55,7 @@ tools/.cf-account        Cloudflare 账户 ID（已忽略）
 | 规格 | 2C2G / 40G，Alibaba Cloud Linux 3（`dnf`） |
 | 面板 | 宝塔 9.2.0，端口与安全入口见 `sudo bt 14`（真实值在 `local/server.md`） |
 | Web | Nginx，站点根目录 `/www/wwwroot/deep` |
-| 访问 | `http://<服务器IP>/`（备案后改 `course.<域名>`） |
+| 访问 | `https://deeptime.shenfall.cn/`（旧 IP 任意路径 301 过来，见 37 号） |
 | 索引脚本 | `/root/rebuild.sh` |
 | 调优 | BBR+fq、`vm.swappiness=10`、swap 2G（fstab 已登记）、nofile 65535 |
 | 面板 SSL | 已关（宝塔会弹「请开启面板SSL」，可忽略或重开） |
