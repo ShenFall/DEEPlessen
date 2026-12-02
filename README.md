@@ -15,18 +15,18 @@
 |---|---|---|---|
 | 📱 **手机** | 安卓 APK | 待办、点名（含 Excel 名单导入）、看板；纸白/深夜双主题、离线可用 | 可用，持续打磨 |
 | 💻 **电脑** | 浏览器 | 资料整理：分课程、发布快照、导出学生门户、备份 | **资料库 UI 已停用**，改走脚本 |
-| 🔗 **同学** | 静态网页 | 搜索（中文/跳字/拼音首字母）、按类型筛选、直接下载 | 已上线，见下 |
+| 🔗 **同学** | 静态网页 | 搜索（中文/跳字/拼音首字母）、按类型筛选、直接下载 | 已上线（地址不入库） |
 
 三端数据各管各的，没有账号体系：手机自己导名单，电脑管资料，门户只是一堆静态文件加一份索引。
 
 ## 同学入口
 
-**https://deeptime.shenfall.cn/**
+门户是自托管的静态站，**地址不写在这个仓库里**——公开仓库挂地址等于给资料站做外部导流，顺着 README 就能摸到下载页。
 
-- 自托管：阿里云轻量 2C2G + 宝塔 + Nginx，站点根目录 `/www/wwwroot/deep`
+- 阿里云轻量 2C2G + 宝塔 + Nginx，站点根目录 `/www/wwwroot/deep`
 - 全站 HTTPS；纯静态页面 + `manifest.json` 索引，**没有后端、没有数据库、没有登录**
-- 旧 IP 入口保留 301 跳新域名（保留原路径），已经发出去的老链接不会断
-- 备案：蜀ICP备2026076864号
+- 旧 IP 入口保留 301（保留原路径），已经发出去的老链接不会断
+- `robots.txt` 全站 `Disallow: /`，不主动进搜索引擎；真实地址见本地 `local/server.md`
 
 ## 它解决什么
 
@@ -111,7 +111,7 @@ npm run dev:mobile   # 手机版 → http://127.0.0.1:5178
 |---|---|
 | [docs/13-status.md](docs/13-status.md) | 当前进度：做到哪、下一步 |
 | [docs/35-handover.md](docs/35-handover.md) | 换账号/新会话接手说明（先读这页） |
-| [docs/37-domain-migration.md](docs/37-domain-migration.md) | 门户迁到 `deeptime.shenfall.cn`、旧 IP 301、踩过的坑 |
+| [docs/37-domain-migration.md](docs/37-domain-migration.md) | 门户换域名、旧 IP 301、踩过的坑 |
 | [docs/34-server-ops.md](docs/34-server-ops.md) | 自托管门户运维：日常三步、排障对照表 |
 | [docs/33-server-setup.md](docs/33-server-setup.md) | 服务器与域名上线手册 |
 | [docs/36-personal-site.md](docs/36-personal-site.md) | 个人站 `shenfall.cn`：备案红线与部署 |

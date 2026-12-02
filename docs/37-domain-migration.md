@@ -1,7 +1,8 @@
 # 37 域名迁移与旧地址跳转
 
-> 2026-12-02。门户访问地址从 `http://<服务器IP>/` 换成 `https://deeptime.shenfall.cn/`，站点根目录没搬。
-> 同机个人站 `shenfall.cn`（pm2 / 3000）全程未动。真实 IP、端口、面板入口见 `local/server.md`。
+> 2026-12-02。门户访问地址从 `http://<服务器IP>/` 换成 `https://<门户域名>/`，站点根目录没搬。
+> 同机个人站 `shenfall.cn`（pm2 / 3000）全程未动。真实 IP、门户域名、端口、面板入口见 `local/server.md`。
+> 本文按惯例用 `<服务器IP>` / `<门户域名>` 占位——仓库公开，门户地址不在这里公开，避免被外部顺着摸到下载页。
 
 ## 0. 一句话
 
@@ -11,7 +12,7 @@
 
 | 项 | 之前 | 现在 |
 |---|---|---|
-| 门户地址 | `http://<服务器IP>/` | `https://deeptime.shenfall.cn/` |
+| 门户地址 | `http://<服务器IP>/` | `https://<门户域名>/` |
 | 站点根目录 | `/www/wwwroot/deep` | 同左，未搬迁 |
 | 索引 | `manifest.json` | 同左，2026-12-01 22:22 重建 |
 | 资料量 | 51 个 | 52 个（地科 10 / 高数上 38 / 通知 3 / 答案 1） |
@@ -35,7 +36,7 @@
 |---|---|
 | `/www/wwwroot/deep/index.html` | `<style>` 末尾加 `.foot-icp` 规则；motto「十年饮冰」之后、`.wrap` 内插入 `<footer class="foot-icp">` 备案号 |
 | `/www/wwwroot/deep/404.html` | 同上，插在 `</body>` 前 |
-| `/www/server/panel/vhost/nginx/47.93.112.252.conf` | 新建：`listen 80` + `server_name <服务器IP>` + `return 301 https://deeptime.shenfall.cn$request_uri` |
+| `/www/server/panel/vhost/nginx/47.93.112.252.conf` | 新建：`listen 80` + `server_name <服务器IP>` + `return 301 https://<门户域名>$request_uri` |
 
 备份三份，都别删：
 
@@ -43,7 +44,7 @@
 - `*.bak.20261202-2` —— 修页脚 CSS 之前
 - `/root/backup-deep-20261202/` —— 前两者的副本，放在网站目录外
 
-**没有动**：`deeptime.shenfall.cn.conf`、`shenfall.cn.conf`、`0.default.conf`、pm2 的 `shenfall` 进程、3000 端口、`manifest.json`、`files/` 下任何文件。
+**没有动**：`<门户域名>.conf`、`shenfall.cn.conf`、`0.default.conf`、pm2 的 `shenfall` 进程、3000 端口、`manifest.json`、`files/` 下任何文件。
 
 ## 4. 两个坑，下次别踩
 
@@ -113,10 +114,10 @@ nginx -t && nginx -s reload
 
 | 项 | 结果 |
 |---|---|
-| `https://deeptime.shenfall.cn/` | 200，15857 B |
-| `https://deeptime.shenfall.cn/404.html` | 200，944 B |
-| `http://<服务器IP>/` | 301，`Location: https://deeptime.shenfall.cn/` |
-| 带路径跳转 | `/manifest.json` → `https://deeptime.shenfall.cn/manifest.json`，200 |
+| `https://<门户域名>/` | 200，15857 B |
+| `https://<门户域名>/404.html` | 200，944 B |
+| `http://<服务器IP>/` | 301，`Location: https://<门户域名>/` |
+| 带路径跳转 | `/manifest.json` → `https://<门户域名>/manifest.json`，200 |
 | 备案号 | index 与 404 各 1 处，`target="_blank" rel="noopener"` |
 | 混合内容 | 全站 0 处 `http://`，0 处硬编码 IP |
 | 页脚渲染 | 纸白 / 深夜双主题截图核对：居中、12 px、对比度正常 |
@@ -136,7 +137,7 @@ nginx -t && nginx -s reload
 ```text
 【同步】2026-12-02 门户域名迁移已完成，服务器与本机已对齐，后续按这个状态走：
 
-1. 门户新地址 https://deeptime.shenfall.cn/ ，nginx 根目录仍是 /www/wwwroot/deep，没有搬家。
+1. 门户新地址 https://<门户域名>/ ，nginx 根目录仍是 /www/wwwroot/deep，没有搬家。
    旧地址 http://<服务器IP>/ 改为 301 → 新域名（保留路径），配置在
    /www/server/panel/vhost/nginx/47.93.112.252.conf，只 listen 80，无证书、无强制 HTTPS。
 2. 资料 52 个（地科 10 / 高数上 38 / 通知 3 / 答案 1），408M，manifest 于 12-01 22:22 重建。
@@ -146,7 +147,7 @@ nginx -t && nginx -s reload
    新增任何独立 <a> 都要重置 display/min-height/padding/gap，否则 text-align:center 失效。
 4. 同机 shenfall.cn 个人站由 pm2 的 shenfall 进程监听 3000 端口并反代，未改动。
    不要占 3000、不要装 pm2、不要用宝塔「Node 项目」、不要改它的站点配置。
-5. 验证基准：curl -I https://deeptime.shenfall.cn/ → 200；
+5. 验证基准：curl -I https://<门户域名>/ → 200；
    curl -I http://<服务器IP>/ → 301 且带 Location。
    验 301 不要用 127.0.0.1（机上有 server_name 127.0.0.1 的站点会抢）。
 6. 待办：404.html 仍是宝塔默认页（带「Power by 堡塔」外链）待替换；
