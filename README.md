@@ -25,7 +25,7 @@
 
 - 阿里云轻量 2C2G + 宝塔 + Nginx，站点根目录 `/www/wwwroot/deep`
 - 全站 HTTPS；纯静态页面 + `manifest.json` 索引，**没有后端、没有数据库、没有登录**
-- 旧 IP 入口保留 301（保留原路径），已经发出去的老链接不会断
+- 旧 IP 入口已彻底断开（当日做过 301，后按要求撤销），入口只有新域名
 - `robots.txt` 全站 `Disallow: /`，不主动进搜索引擎；真实地址见本地 `local/server.md`
 
 ## 它解决什么
@@ -111,7 +111,7 @@ npm run dev:mobile   # 手机版 → http://127.0.0.1:5178
 |---|---|
 | [docs/13-status.md](docs/13-status.md) | 当前进度：做到哪、下一步 |
 | [docs/35-handover.md](docs/35-handover.md) | 换账号/新会话接手说明（先读这页） |
-| [docs/37-domain-migration.md](docs/37-domain-migration.md) | 门户换域名、旧 IP 301、踩过的坑 |
+| [docs/37-domain-migration.md](docs/37-domain-migration.md) | 门户换域名、旧 IP 入口的处理、踩过的坑 |
 | [docs/34-server-ops.md](docs/34-server-ops.md) | 自托管门户运维：日常三步、排障对照表 |
 | [docs/33-server-setup.md](docs/33-server-setup.md) | 服务器与域名上线手册 |
 | [docs/36-personal-site.md](docs/36-personal-site.md) | 个人站 `shenfall.cn`：备案红线与部署 |
