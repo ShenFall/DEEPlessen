@@ -35,10 +35,9 @@ app/                     前端（React + Vite + Capacitor）
 tools/
   build-portal.mjs       生成门户包（读 I:\DataSystem，产物落桌面）
   make-manifest.mjs/.py  扫描 files/ 重建 manifest.json（服务器用 py 版）
-  deploy.ps1             部署到 Cloudflare Pages（wrangler 增量）
-  split-pptx.ps1         PPT 按页段切分（已退役，留着备用）
+  deploy.ps1             部署到 Cloudflare Pages（wrangler 增量，备用路线）
   打包资料.bat / 部署.bat 双击即用
-docs/                    01~34 编号文档，35 是本页
+docs/                    01~37 编号文档，35 是本页
   ../../13-status.md     每日进度（每次收工更新）
 release/apk/             APK 落地页（部署到 deep-apk 项目）
 personal/              **个人站（shenfall.cn 用）**：单文件静态页 + 404 + favicon，见 36 号

@@ -119,6 +119,7 @@ npm run dev:mobile   # 手机版 → http://127.0.0.1:5178
 | [docs/29-platform-split.md](docs/29-platform-split.md) | 双端拆分：为什么用构建开关而不是分支 |
 | [docs/30-apk-mirror.md](docs/30-apk-mirror.md) | APK 国内分发 |
 | [docs/25-publish-guide.md](docs/25-publish-guide.md) | 历史：Cloudflare 时期的三步发布 |
+| [docs/32-ppt-split.md](docs/32-ppt-split.md) | 历史：PPT 分册（已废弃，脚本已移除） |
 | [docs/decisions/](docs/decisions/) | 架构决策 ADR |
 
 ## 怎么讨论
