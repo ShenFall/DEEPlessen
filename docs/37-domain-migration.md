@@ -36,6 +36,7 @@
 |---|---|
 | `/www/wwwroot/deep/index.html` | `<style>` 末尾加 `.foot-icp` 规则；motto「十年饮冰」之后、`.wrap` 内插入 `<footer class="foot-icp">` 备案号 |
 | `/www/wwwroot/deep/404.html` | 同上，插在 `</body>` 前 |
+| `/www/wwwroot/deep/brand/beian-ga.png` | **12-07 新增**：公安联网备案徽标，36×40 原件，页面上按 13px 高等比缩放 |
 | `/www/server/panel/vhost/nginx/47.93.112.252.conf` | 12:21 新建（`listen 80` + `return 301`），**13:00 按站主要求删除**；备份在 `/root/47.93.112.252.conf.bak.20261202` |
 
 备份三份，都别删：
@@ -106,6 +107,15 @@ cp -a 404.html.bak.20261202 404.html
 
 旧 IP 那条 301 已在当日删除，要恢复见 §5 末尾三行。页脚与 nginx 互不影响，可以只回滚其一。
 
+12-07 加公安备案后，回滚点变成更新的那一份：
+
+```bash
+cd /www/wwwroot/deep
+cp -a index.html.bak.20261207 index.html
+cp -a 404.html.bak.20261207 404.html
+rm -f brand/beian-ga.png
+```
+
 ## 7. 验收记录
 
 2026-12-02 12:31 实测：
@@ -120,6 +130,26 @@ cp -a 404.html.bak.20261202 404.html
 | 混合内容 | 全站 0 处 `http://`，0 处硬编码 IP |
 | 页脚渲染 | 纸白 / 深夜双主题截图核对：居中、12 px、对比度正常 |
 | 手机 4G | **待站主实机确认** |
+
+### 7.1 公安联网备案（2026-12-07 追加）
+
+| 项 | 结果 |
+|---|---|
+| 备案号 | **川公网安备51052202010139号** |
+| 徽标 | `/brand/beian-ga.png`，1403 B，200 OK，`content-length: 1403` |
+| 页脚 | 徽标 + 公安备案号 ‖ 发丝分隔 ‖ 蜀ICP备号，纸白 / 深夜同一行居中 |
+| 覆盖面 | `index.html` 与 `404.html` 各 1 处 |
+| 链接 | `https://beian.mps.gov.cn/#/query/webSearch?code=51052202010139`，`target="_blank" rel="noopener noreferrer"` |
+
+**尺寸约定**：徽标**高 13px**（等比，宽约 11.7px），与个人站 `shenfall.cn` 保持一致。
+
+**不跟 80% 透明度的原因**：同一尺寸实测，纸白底上 80% 会把金环红心褪成灰点，徽标失去识别度；深夜底反而正常。所以门户用 100%，个人站若默认主题也是纸白，建议同样提到 100%。这不是合规问题，是可读性问题。
+
+**踩的坑**：这个站有一条全局 `a{display:flex;min-height:62px;padding:11px 14px}`，徽标链接必须走 `.foot-icp a` 的重置，否则又会被拉成 62px 高的左对齐块（同 §4.1）。
+
+**响应式**：`≤470px` 隐藏发丝分隔、间距收成 10px，避免换行后留一根孤立的竖线。
+
+**纯静态改动**，不涉及 nginx，不需要 reload。
 
 ## 8. 待办
 
