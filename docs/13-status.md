@@ -27,6 +27,8 @@
 | 排版 | 徽标高 13px（与个人站同尺寸）、100% 不透明（纸白下 80% 会褪成灰点）；与 ICP 号同一行，中间一根发丝分隔，≤470px 隐藏分隔 |
 | 坑 | 该站全局 `a{display:flex;min-height:62px}` 会毁掉备案链接，必须走 `.foot-icp a` 重置 |
 | 回滚 | `*.bak.20261207`，见 37 号 §6 |
+| 图标 | 标签页原本是默认地球（head 里 0 个 icon 声明）；补 `favicon.ico` + 32/192 PNG + `apple-touch-icon`，全部在 `/brand/` |
+| 分享 | 补 `description` / `og:*`，`og:image` 用 300×300 的 `share.jpg`，微信/QQ 链接卡片有缩略图 |
 
 ## 2026-12-02 新增
 
